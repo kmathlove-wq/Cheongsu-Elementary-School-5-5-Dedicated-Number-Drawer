@@ -648,7 +648,15 @@
 
   display: grid;
 
-  gap: 4px;
+  grid-template-columns: 128px minmax(0, 1fr);
+
+  grid-template-rows: auto auto;
+
+  align-content: center;
+
+  column-gap: 12px;
+
+  row-gap: 4px;
 
   width: 100%;
 
@@ -667,7 +675,31 @@
   cursor: pointer;
 }
 
+.song-candidate-thumb {
+
+  grid-row: 1 / span 2;
+
+  align-self: center;
+
+  width: 100%;
+
+  aspect-ratio: 16 / 9;
+
+  object-fit: cover;
+
+  border-radius: 6px;
+
+  background: #dde1f0;
+}
+
+.song-candidate-thumb.missing {
+
+  visibility: hidden;
+}
+
 .song-candidate strong {
+
+  align-self: end;
 
   overflow: hidden;
 
@@ -677,6 +709,14 @@
 }
 
 .song-candidate span {
+
+  align-self: start;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+
+  white-space: nowrap;
 
   color: var(--muted);
 

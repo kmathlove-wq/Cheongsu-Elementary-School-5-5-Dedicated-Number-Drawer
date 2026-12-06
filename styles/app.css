@@ -3,8 +3,8 @@
 @import url('./wheel.css');
 @import url('./overlays.css');
 @import url('./modes.css');
-@import url('./dialogs.css');
-@import url('./responsive.css');
+@import url('./dialogs.css?v=song-thumb-1');
+@import url('./responsive.css?v=song-thumb-1');
 @import url('./terminate.css');
 @import url('./mode-themes.css');
 @import url('./pairing.css');

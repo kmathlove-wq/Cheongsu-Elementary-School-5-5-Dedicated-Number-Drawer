@@ -3,7 +3,7 @@ import { stopPinballMode } from './pinball.js?v=map-apply-fix-1';
 import {
   closeSongRequest,
   closeYouTubePlayer,
-} from './song.js';
+} from './song.js?v=song-thumb-1';
 import {
   playExplosionSound,
   stopAllSounds,

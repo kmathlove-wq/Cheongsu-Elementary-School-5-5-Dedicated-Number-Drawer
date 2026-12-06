@@ -391,6 +391,19 @@ function formatDuration(seconds) {
   return `${minutes}:${String(restSeconds).padStart(2, '0')}`;
 }
 
+function getSongThumbnailUrl(video) {
+
+  const thumbnails = video.snippet?.thumbnails || {};
+  const best =
+    thumbnails.medium ||
+    thumbnails.high ||
+    thumbnails.default;
+
+  if (best?.url) return best.url;
+
+  return `https://i.ytimg.com/vi/${encodeURIComponent(video.id)}/mqdefault.jpg`;
+}
+
 function renderSongCandidates(videos, options = {}) {
 
   songCandidateList.innerHTML = '';
@@ -414,8 +427,18 @@ function renderSongCandidates(videos, options = {}) {
       `${rankLabel}. ${title}`
     );
 
+    const thumbEl = document.createElement('img');
     const titleEl = document.createElement('strong');
     const metaEl = document.createElement('span');
+
+    thumbEl.className = 'song-candidate-thumb';
+    thumbEl.src = getSongThumbnailUrl(video);
+    thumbEl.alt = '';
+    thumbEl.loading = 'lazy';
+    thumbEl.decoding = 'async';
+    thumbEl.addEventListener('error', () => {
+      thumbEl.classList.add('missing');
+    }, { once: true });
 
     titleEl.textContent = `${rankLabel}. ${title}`;
     titleEl.title = title;
@@ -423,7 +446,7 @@ function renderSongCandidates(videos, options = {}) {
       `${channel} · ${formatViewCount(video._views)} · ` +
       formatDuration(video._seconds);
 
-    button.append(titleEl, metaEl);
+    button.append(thumbEl, titleEl, metaEl);
 
     songCandidateList.appendChild(button);
   });

@@ -33,8 +33,8 @@ import {
   isBlockingDialogOpen as isSongDialogOpen,
   isYouTubePlayerOpen,
   requestSongForResult,
-} from './song.js';
-import { setupMemeTerminateShortcut, terminateProgram } from './terminate.js?v=map-apply-fix-1';
+} from './song.js?v=song-thumb-1';
+import { setupMemeTerminateShortcut, terminateProgram } from './terminate.js?v=song-thumb-1';
 import { getModeDescription } from './mode-descriptions.js?v=pairing-mode-1';
 import { scaleMotionTime } from './motion.js';
 import { closeMoreModes, setupModeMenu } from './mode-menu.js';
