@@ -1,5 +1,5 @@
-import { resetGumballMode } from './gumball.js?v=pinball-map-store-1';
-import { stopPinballMode } from './pinball.js?v=pinball-map-store-1';
+import { resetGumballMode } from './gumball.js?v=map-apply-fix-1';
+import { stopPinballMode } from './pinball.js?v=map-apply-fix-1';
 import {
   closeSongRequest,
   closeYouTubePlayer,

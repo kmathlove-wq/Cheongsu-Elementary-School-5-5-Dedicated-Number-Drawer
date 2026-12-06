@@ -8,7 +8,7 @@ import {
 } from './pinball-maps.js?v=pinball-map-store-1';
 import {
   getPinballMap,
-} from './settings.js?v=pinball-map-store-1';
+} from './settings.js?v=map-apply-fix-1';
 import {
   createPinballWaterRenderer,
 } from './pinball-water-renderer.js?v=pinball-map-store-1';

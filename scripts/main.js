@@ -1,15 +1,15 @@
-import { drawNumbersPinball, stopPinballMode } from './pinball.js?v=pinball-map-store-1';
+import { drawNumbersPinball, stopPinballMode } from './pinball.js?v=map-apply-fix-1';
 import {
   bindGumballHandle,
   drawNumbersGumball,
   resetGumballMode,
   updateGumballPanel,
-} from './gumball.js?v=wheel-mode-1';
+} from './gumball.js?v=map-apply-fix-1';
 import {
   drawNumbersWheel,
   resetWheelMode,
   updateWheelPanel,
-} from './wheel.js?v=wheel-mode-6';
+} from './wheel.js?v=map-apply-fix-1';
 import {
   drawManitto, resetManittoMode, setupManittoMode,
 } from './manitto.js';
@@ -26,7 +26,7 @@ import {
   isAppSettingsOpen,
   openAppSettings,
   setupAppSettings,
-} from './settings.js?v=wheel-mode-1';
+} from './settings.js?v=map-apply-fix-1';
 import {
   closeSongRequest,
   closeYouTubePlayer,
@@ -34,12 +34,12 @@ import {
   isYouTubePlayerOpen,
   requestSongForResult,
 } from './song.js';
-import { setupMemeTerminateShortcut, terminateProgram } from './terminate.js?v=pinball-map-store-1';
+import { setupMemeTerminateShortcut, terminateProgram } from './terminate.js?v=map-apply-fix-1';
 import { getModeDescription } from './mode-descriptions.js?v=pairing-mode-1';
 import { scaleMotionTime } from './motion.js';
 import { closeMoreModes, setupModeMenu } from './mode-menu.js';
 import { createRangeDeletion, setupAdminBulkMode } from './admin-bulk.js?v=rank-scrollbar-admin-range';
-import { formatResultSummary, renderPickedSummary, renderResultSummary } from './result-display.js?v=pinball-map-store-1';
+import { formatResultSummary, renderPickedSummary, renderResultSummary } from './result-display.js?v=map-apply-fix-1';
 
 const drawButton = document.getElementById('drawButton');
 const resetButton = document.getElementById('resetButton');

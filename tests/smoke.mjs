@@ -51,6 +51,26 @@ if (!/src="scripts\/main\.js(?:\?[^"\s]*)?"/.test(html)) {
   throw new Error('index.html must load scripts/main.js');
 }
 
+// 같은 모듈을 서로 다른 ?v= 꼬리표로 불러오면 브라우저가 별개 모듈 두 벌을 만들어
+// 상태(예: 설정창에서 고른 핀볼 맵)가 공유되지 않는다.
+const importQueries = new Map();
+for (const file of files) {
+  const source = readFileSync(file, 'utf8');
+  for (const match of source.matchAll(/from\s+'\.\/([\w-]+\.js)(\?[^']*)?'/g)) {
+    const [, moduleName, query = ''] = match;
+    if (!importQueries.has(moduleName)) importQueries.set(moduleName, new Set());
+    importQueries.get(moduleName).add(query);
+  }
+}
+for (const [moduleName, queries] of importQueries) {
+  if (queries.size > 1) {
+    throw new Error(
+      `${moduleName} is imported with different query strings (${[...queries].join(', ')}); ` +
+      'this creates duplicate module instances'
+    );
+  }
+}
+
 if (!/href="styles\/app\.css(?:\?[^"\s]*)?"/.test(html)) {
   throw new Error('index.html must load styles/app.css');
 }

@@ -1,5 +1,5 @@
 import { scaleMotionTime } from './motion.js';
-import { formatResultSummary, renderResultSummary } from './result-display.js?v=wheel-mode-1';
+import { formatResultSummary, renderResultSummary } from './result-display.js?v=map-apply-fix-1';
 
 const wheelStage = document.getElementById('wheelStage');
 const wheelDisc = document.getElementById('wheelDisc');

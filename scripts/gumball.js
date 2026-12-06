@@ -1,5 +1,5 @@
 import { scaleMotionTime } from './motion.js';
-import { formatResultSummary, renderResultSummary } from './result-display.js?v=pinball-renderer-split';
+import { formatResultSummary, renderResultSummary } from './result-display.js?v=map-apply-fix-1';
 
 const gumballStage =
   document.getElementById('gumballStage');
